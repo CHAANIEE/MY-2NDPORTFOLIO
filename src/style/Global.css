@@ -1,0 +1,250 @@
+/* =========================
+   THEME VARIABLES
+========================= */
+
+/* Light theme (default) */
+:root {
+  --bg-color: #f5f7fb;
+  --text-color: #1f2933;
+  --navbar-bg: rgba(255, 255, 255, 0.85);
+  --footer-bg: #1f2933;
+  --footer-text: #f1f3f5;
+  --card-bg: #ffffff;
+  --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  --btn-primary-bg: linear-gradient(135deg, #0d6efd, #4dabf7);
+  --btn-primary-hover: linear-gradient(135deg, #0b5ed7, #339af0);
+  --link-color: #0d6efd;
+  --border-color: #e9ecef;
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --bg-color: #121417;
+  --text-color: #f1f3f5;
+  --navbar-bg: rgba(32, 35, 38, 0.85);
+  --footer-bg: #0f1113;
+  --footer-text: #adb5bd;
+  --card-bg: #1c1f23;
+  --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  --btn-primary-bg: linear-gradient(135deg, #375a7f, #4c6ef5);
+  --btn-primary-hover: linear-gradient(135deg, #2b4a6b, #3b5bdb);
+  --link-color: #74c0fc;
+  --border-color: #343a40;
+}
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Inter", "Segoe UI", sans-serif;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+}
+
+/* Fluid Typography */
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 600;
+}
+
+p {
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  background-color: var(--navbar-bg) !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 0.75rem 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.navbar .nav-link {
+  color: var(--text-color) !important;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: var(--link-color);
+  transition: width 0.3s ease;
+}
+
+.navbar .nav-link:hover::after {
+  width: 100%;
+}
+
+.navbar .nav-link:hover {
+  color: var(--link-color) !important;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+  background-color: var(--card-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn-primary {
+  background: var(--btn-primary-bg) !important;
+  border: none !important;
+  padding: 0.6rem 1.4rem;
+  font-weight: 500;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: var(--btn-primary-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================
+   LINKS
+========================= */
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  background-color: var(--footer-bg) !important;
+  color: var(--footer-text) !important;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+/* =========================
+   TECH TAGS
+========================= */
+
+.tech-tag {
+  background: var(--border-color);
+  color: var(--text-color);
+  padding: 0.35rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  display: inline-block;
+  margin: 0.3rem;
+  transition: all 0.2s ease;
+}
+
+.tech-tag:hover {
+  background: var(--link-color);
+  color: #fff;
+}
+
+/* =========================
+   THEME TOGGLE
+========================= */
+
+.theme-toggle {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background-color: rgba(128, 128, 128, 0.2);
+  transform: rotate(15deg);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+  padding: clamp(40px, 8vw, 100px) 0;
+}
+
+/* =========================
+   RESPONSIVE IMPROVEMENTS
+========================= */
+
+@media (max-width: 992px) {
+  .navbar {
+    padding: 0.5rem 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-primary {
+    width: 100%;
+  }
+
+  section {
+    padding: 60px 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar .nav-link {
+    padding: 0.5rem 0;
+  }
+
+  h1 {
+    text-align: center;
+  }
+
+  p {
+    text-align: center;
+  }
+}

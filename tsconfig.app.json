@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "allowJs": true,          // allow JavaScript files
+    "checkJs": false,         // (optional) set to true if you want type checking on JS
+    "jsx": "react-jsx",       // if you use JSX
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "target": "ES2020",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules"]
+}
